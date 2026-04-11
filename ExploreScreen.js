@@ -20,7 +20,8 @@ export default function ExploreScreen({ navigation }) {
           <Image source={require('./assets/Search.png')} style={styles.searchIcon} />
           <Text style={styles.searchText}>Egg</Text>
         </View>
-        <TouchableOpacity onPress={() => navigation.navigate('FilterPage')}>
+        {/* SỬA TÊN TRANG: 'FilterPage' thành 'Filter' */}
+        <TouchableOpacity onPress={() => navigation.navigate('Filter')}>
           <Image source={require('./assets/loc.png')} style={styles.iconLoc} />
         </TouchableOpacity>
       </View>
@@ -36,7 +37,11 @@ export default function ExploreScreen({ navigation }) {
               <Text style={styles.productDesc}>{item.desc}</Text>
               <View style={styles.priceRow}>
                 <Text style={styles.productPrice}>{item.price}</Text>
-                <TouchableOpacity style={styles.addButton}>
+                {/* Bấm vào dấu + sẽ dẫn sang trang Cart (Giỏ hàng) */}
+                <TouchableOpacity 
+                  style={styles.addButton}
+                  onPress={() => navigation.navigate('Cart')}
+                >
                   <Text style={styles.addText}>+</Text>
                 </TouchableOpacity>
               </View>
@@ -59,28 +64,28 @@ export default function ExploreScreen({ navigation }) {
           <Text style={[styles.tabLabel, {color: '#53B175'}]}>Explore</Text>
         </TouchableOpacity>
 
-        {/* Nút Cart */}
+        {/* Nút Cart - SỬA TÊN: 'CartPage' thành 'Cart' */}
         <TouchableOpacity 
           style={styles.tabItem} 
-          onPress={() => navigation.navigate('CartPage')}
+          onPress={() => navigation.navigate('Cart')}
         >
           <Image source={require('./assets/thanhchon.png')} style={styles.tabIcon} />
           <Text style={styles.tabLabel}>Cart</Text>
         </TouchableOpacity>
 
-        {/* Nút Favourite */}
+        {/* Nút Favourite - SỬA TÊN: 'FavouritePage' thành 'Favourite' */}
         <TouchableOpacity 
           style={styles.tabItem} 
-          onPress={() => navigation.navigate('FavouritePage')}
+          onPress={() => navigation.navigate('Favourite')}
         >
           <Image source={require('./assets/thanhchon.png')} style={styles.tabIcon} />
           <Text style={styles.tabLabel}>Favourite</Text>
         </TouchableOpacity>
 
-        {/* Nút Account */}
+        {/* Nút Account - Trang này chưa có nên tạm thời để ExplorePage */}
         <TouchableOpacity 
           style={styles.tabItem} 
-          onPress={() => navigation.navigate('AccountPage')}
+          onPress={() => navigation.navigate('ExplorePage')}
         >
           <Image source={require('./assets/thanhchon.png')} style={styles.tabIcon} />
           <Text style={styles.tabLabel}>Account</Text>
@@ -97,7 +102,7 @@ const styles = StyleSheet.create({
   searchIcon: { width: 18, height: 18, marginRight: 10 },
   searchText: { fontSize: 16, color: '#181725' },
   iconLoc: { width: 25, height: 25, marginLeft: 15 },
-  scrollContent: { paddingHorizontal: 15, paddingBottom: 20 },
+  scrollContent: { paddingHorizontal: 15, paddingBottom: 70 }, // Tăng padding bottom để không bị menu che
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   card: { width: '48%', borderWidth: 1, borderColor: '#E2E2E2', borderRadius: 18, padding: 12, marginBottom: 15 },
   imageWrapper: { width: '100%', height: 100, justifyContent: 'center', alignItems: 'center', marginBottom: 10 },

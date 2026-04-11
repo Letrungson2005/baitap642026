@@ -1,37 +1,24 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-// Import tất cả các màn hình bạn đã tạo
-import ExploreScreen from './ExploreScreen'; 
+import ExploreScreen from './ExploreScreen';
 import FilterScreen from './FilterScreen';
-import CartScreen from './CartScreen'; 
-import FavouriteScreen from './FavouriteScreen'; // Màn hình yêu thích
+import CartScreen from './CartScreen';
+import CheckoutScreen from './CheckoutScreen';
+import OrderAcceptedScreen from './OrderAcceptedScreen';
 
-
-const Stack = createStackNavigator();
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator 
-        initialRouteName="ExplorePage" 
-        screenOptions={{ headerShown: false }}
-      >
-        {/* Trang chính: Khám phá */}
+      <Stack.Navigator initialRouteName="ExplorePage" screenOptions={{ headerShown: false }}>
         <Stack.Screen name="ExplorePage" component={ExploreScreen} />
-        
-        {/* Trang bộ lọc */}
-        <Stack.Screen name="FilterPage" component={FilterScreen} />
-        
-        {/* Trang giỏ hàng */}
-        <Stack.Screen name="CartPage" component={CartScreen} /> 
-
-        {/* Trang yêu thích */}
-        <Stack.Screen name="FavouritePage" component={FavouriteScreen} />
-
-       
-
+        <Stack.Screen name="Filter" component={FilterScreen} />
+        <Stack.Screen name="Cart" component={CartScreen} />
+        <Stack.Screen name="Checkout" component={CheckoutScreen} />
+        <Stack.Screen name="OrderAccepted" component={OrderAcceptedScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

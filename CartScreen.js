@@ -6,7 +6,7 @@ const { width } = Dimensions.get('window');
 export default function CartScreen({ navigation }) {
   return (
     <SafeAreaView style={styles.container}>
-      {/* 1. Phần nội dung cuộn (Chứa từ My Cart đến nút Checkout) */}
+      {/* 1. Phần nội dung cuộn */}
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         
         {/* Ảnh tiêu đề My Cart */}
@@ -18,12 +18,18 @@ export default function CartScreen({ navigation }) {
         <Image source={require('./assets/chuoi.png')} style={styles.productImg} resizeMode="contain" />
         <Image source={require('./assets/hoaqua.png')} style={styles.productImg} resizeMode="contain" />
 
-        {/* Nút bấm Checkout */}
-        <Image source={require('./assets/check.png')} style={styles.checkImg} resizeMode="contain" />
+        {/* FIX: Biến ảnh Checkout thành nút bấm để sang trang Checkout */}
+        <TouchableOpacity 
+          activeOpacity={0.8} 
+          onPress={() => navigation.navigate('Checkout')}
+          style={styles.checkoutBtnArea}
+        >
+          <Image source={require('./assets/check.png')} style={styles.checkImg} resizeMode="contain" />
+        </TouchableOpacity>
 
       </ScrollView>
 
-      {/* 2. THANH CHỌN (Luôn dính chặt ở dưới cùng màn hình) */}
+      {/* 2. THANH CHỌN (Bottom Tab) */}
       <View style={styles.bottomTabContainer}>
         <TouchableOpacity 
           activeOpacity={0.9} 
@@ -48,7 +54,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: { 
     alignItems: 'center', 
-    paddingBottom: 120 // Khoảng trống lớn để không bị thanh chọn đè lên nút check.png
+    paddingBottom: 120 
   },
   headerImg: { 
     width: 200, 
@@ -60,24 +66,27 @@ const styles = StyleSheet.create({
     height: 110, 
     marginBottom: 5 
   },
+  // Style cho vùng bấm của nút Checkout
+  checkoutBtnArea: {
+    width: width * 0.9,
+    height: 90,
+    marginTop: 15,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   checkImg: { 
-    width: width * 0.9, 
-    height: 90, 
-    marginTop: 15 
+    width: '100%', 
+    height: '100%', 
   },
   bottomTabContainer: { 
     position: 'absolute', 
     bottom: 0, 
     left: 0, 
     right: 0, 
-    height: 80, // Chiều cao của thanh chọn
+    height: 80, 
     backgroundColor: 'white',
     borderTopWidth: 1,
     borderTopColor: '#F2F3F2',
-    elevation: 5, // Tạo bóng đổ nhẹ trên Android
-    shadowColor: '#000', // Tạo bóng đổ trên iOS
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.1,
   },
   touchArea: {
     width: '100%',
